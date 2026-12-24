@@ -1,0 +1,30 @@
+import { env } from '@/config/env.config';
+import { MAX_UPLOAD_MB } from '@repo/shared';
+import { HTTPException } from 'hono/http-exception';
+import * as repository from './uploads.repository';
+import type { PresignBodySchema, PresignResponseSchema } from './uploads.types';
+
+const assertAcceptable = (contentType: string, size: number) => {
+  if (!/^image\/(jpeg|png|webp|avif)$/.test(contentType)) {
+    throw new HTTPException(400, { message: 'Use a JPG, PNG, WebP or AVIF image' });
+  }
+  // Vercel rejects request bodies over 4.5 MB. Direct uploads to R2 do not pass through the API.
+  const maxMb =
+    env.onVercel && !env.r2Enabled ? Math.min(4, MAX_UPLOAD_MB.image) : MAX_UPLOAD_MB.image;
+  if (size > maxMb * 1024 * 1024) {
+    throw new HTTPException(400, { message: `Images must be under ${maxMb} MB` });
+  }
+};
+
+export const presign = async (input: PresignBodySchema): Promise<PresignResponseSchema> => {
+  assertAcceptable(input.contentType, input.size);
+  const key = repository.newKey('image', input.fileName);
+  const target = await repository.presignedTarget(key, input.contentType);
+  if (target) return { mode: 'r2', key, ...target };
+  return { mode: 'local', key, uploadUrl: `${env.API_URL}/api/uploads/local`, fileUrl: null };
+};
+
+export const storeLocal = async (key: string, file: File) => {
+  assertAcceptable(file.type, file.size);
+  return repository.writeLocal(key, await file.arrayBuffer(), file.type);
+};

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "env": ["API_INTERNAL_URL", "NEXT_PUBLIC_*"], "outputs": [".next/**", "!.next/cache/**", "dist/**"] },
+    "dev": { "dependsOn": ["^build"], "persistent": true, "cache": false },
+    "start": { "dependsOn": ["build"] },
+    "typecheck": { "dependsOn": ["^build"] },
+    "lint": { "cache": true }
+  }
+}

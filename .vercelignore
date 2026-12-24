@@ -1,0 +1,17 @@
+# When this file exists the Vercel CLI no longer reads .gitignore, so keep both lists in sync.
+node_modules/
+dist/
+!/packages/shared/dist/
+.next/
+.turbo
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+/apps/api/uploads/
+/apps/api/outbox/
+/packages/local-db/data/
+/packages/local-db/server.log
+
+.claude/
+/screenshots/

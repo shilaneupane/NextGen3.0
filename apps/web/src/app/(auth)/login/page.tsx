@@ -1,0 +1,13 @@
+import { LoginForm } from '@/features/auth/components/login-form';
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+
+export const metadata: Metadata = { title: 'Sign in' };
+
+export default function Page() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
+  );
+}

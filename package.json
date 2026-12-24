@@ -1,0 +1,42 @@
+{
+  "name": "nextgen-cinema",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "setup": "npm run build -w @repo/shared && node packages/local-db/with-db.js \"npm run db:push && npm run db:seed\"",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
+    "db:push": "npm run db:push -w @repo/api",
+    "db:seed": "npm run db:seed -w @repo/api"
+  },
+  "dependencies": {
+    "better-auth": "^1.6.13",
+    "drizzle-orm": "^0.45.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/compat": "^2.1.0",
+    "@eslint/eslintrc": "^3.3.6",
+    "@eslint/js": "^10.0.1",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/node": "^25.9.1",
+    "eslint": "^10.9.1",
+    "eslint-config-next": "^16.3.3",
+    "eslint-plugin-drizzle": "^0.2.3",
+    "globals": "^17.11.0",
+    "prettier": "^3.8.3",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.3",
+    "turbo": "^2.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.68.0"
+  }
+}

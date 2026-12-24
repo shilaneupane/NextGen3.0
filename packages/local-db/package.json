@@ -1,0 +1,8 @@
+{
+  "name": "@repo/local-db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node start.js" },
+  "dependencies": { "embedded-postgres": "19.0.0-beta.20" }
+}
