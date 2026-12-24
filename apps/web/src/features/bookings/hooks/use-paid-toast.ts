@@ -19,7 +19,7 @@ export const usePaidToast = (
     sessionStorage.setItem(key, '1');
     toast.success(isEmailed ? 'Your ticket is on its way to your email' : 'Your ticket is ready', {
       description: isEmailed
-        ? `We are sending it to ${email} with the PDF attached. Look in spam if you cannot see it.`
+        ? `Sending it to ${email} with the PDF. Check spam too.`
         : 'Download the PDF here, or find it later in My tickets.',
       duration: 8000
     });

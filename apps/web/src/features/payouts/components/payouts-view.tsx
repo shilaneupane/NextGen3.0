@@ -104,7 +104,7 @@ function PaymentState({ payment }: { payment: Types.Payouts['payments'][number] 
 
 function PaymentTable({ payments }: { payments: Types.Payouts['payments'] }) {
   return (
-    <section>
+    <section className="min-w-0">
       <h2 className="text-lg font-semibold">Latest card payments</h2>
       {payments.length ? (
         <div className="mt-3 overflow-x-auto">
@@ -151,7 +151,7 @@ function PaymentTable({ payments }: { payments: Types.Payouts['payments'] }) {
 
 function BankPayouts({ payouts }: { payouts: Types.Payouts }) {
   return (
-    <section>
+    <section className="min-w-0">
       <h2 className="text-lg font-semibold">Bank payouts</h2>
       <dl className="border-rule mt-3 border-t">
         <div className="flex justify-between gap-4 py-3">
