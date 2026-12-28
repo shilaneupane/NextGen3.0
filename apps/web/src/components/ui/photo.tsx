@@ -6,9 +6,13 @@ import { useState, type ReactNode } from 'react';
 
 const RESIZED_HOSTS = ['images.unsplash.com', process.env.NEXT_PUBLIC_R2_PUBLIC_HOST];
 
-/** Next only resizes pictures from sites it knows. A link staff pasted from elsewhere is shown as it is. */
+/**
+ * Next stops the whole page when it is asked to resize a picture it has no rule for, so this follows
+ * `remotePatterns` in next.config.ts. Any other link is shown as it is.
+ */
 const canResize = (src: string) => {
-  if (src.startsWith('/') || src.startsWith(clientEnv.backendURL)) return true;
+  if (src.startsWith('/') || src.startsWith(`${clientEnv.backendURL}/api/uploads/image/`))
+    return true;
   if (!URL.canParse(src)) return false;
   const { hostname } = new URL(src);
   return RESIZED_HOSTS.includes(hostname) || hostname.endsWith('.public.blob.vercel-storage.com');

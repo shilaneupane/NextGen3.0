@@ -1,7 +1,8 @@
 import { env } from '@/config/env.config';
-import { UPLOADS_PATH } from '@/lib/constants';
+import { OLD_UPLOAD_DIR, UPLOADS_PATH } from '@/lib/constants';
 import { MAX_UPLOAD_MB } from '@repo/shared';
 import { HTTPException } from 'hono/http-exception';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import * as repository from './uploads.repository';
 import type { PresignBodySchema, PresignResponseSchema } from './uploads.types';
@@ -40,4 +41,29 @@ export const storeLocal = async (key: string, file: File) => {
   const name = path.basename(key);
   await repository.insert({ name, contentType: file.type, data });
   return `${env.API_URL}${UPLOADS_PATH}${name}`;
+};
+
+const TYPES: Record<string, string> = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif'
+};
+
+/**
+ * Pictures used to be saved on the computer that uploaded them, where no other site could reach
+ * them. The ones still in use move to the database. Returns how many moved.
+ */
+export const moveOldUploads = async () => {
+  const names = await readdir(OLD_UPLOAD_DIR).catch(() => []);
+  let moved = 0;
+  for (const name of names) {
+    const contentType = TYPES[path.extname(name)];
+    if (!contentType || !(await repository.hasOldLink(name))) continue;
+    const data = await readFile(path.join(OLD_UPLOAD_DIR, name));
+    await repository.moveToDatabase({ name, contentType, data });
+    moved += 1;
+  }
+  return moved;
 };

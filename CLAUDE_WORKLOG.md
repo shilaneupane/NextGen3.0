@@ -56,3 +56,5 @@ Real Stripe payments and webhook, a full Google sign-in, sending through Gmail o
 - **Speed:** public pages are made ahead of time, public reads are kept for a minute (times for 15 seconds) and cleared when staff save, cinemas and times ask the database once instead of twice, seats load on hover, and the opening is half as long.
 - **Design:** poster in the home banner, five films across, film and cinema pages with the picture behind the title, a preview in the upload field.
 - **Checked** on a local copy: upload to film page, missing pictures, 45 customer and staff steps, phone and desktop. Cache clearing on Vercel itself can only be seen after a deploy.
+
+Later that day: a picture address that `next.config.ts` has no rule for crashed every page showing it under `npm run dev` (a built site only fails the picture), so `photo.tsx` now follows those rules exactly. Check picture changes with `npm run dev` too. When the API starts on a computer, pictures still in its old `apps/api/uploads/image` folder and still in use move to the database.
