@@ -1,7 +1,9 @@
 'use client';
 
 import { ButtonLink } from '@/components/ui/button';
+import { Photo } from '@/components/ui/photo';
 import { Certificate } from '@/features/movies/components/certificate';
+import { FilmPoster } from '@/features/movies/components/film-poster';
 import { TrailerButton } from '@/features/movies/components/trailer-button';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { cn, joinWords } from '@/lib/utils';
@@ -9,7 +11,7 @@ import type { Types } from '@/types';
 import { formatRuntime } from '@repo/shared';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const TURN_MS = 7_000;
@@ -38,7 +40,7 @@ export function FilmBanner({ movies }: { movies: Types.Movie[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Films on sale"
-      className="in-the-dark bg-night relative h-[clamp(25rem,46vw,38rem)] overflow-hidden text-white"
+      className="in-the-dark bg-night relative h-[clamp(26rem,44vw,37rem)] overflow-hidden text-white"
       onPointerEnter={() => setResting(true)}
       onPointerLeave={() => setResting(false)}
       onFocus={() => setResting(true)}
@@ -53,21 +55,18 @@ export function FilmBanner({ movies }: { movies: Types.Movie[] }) {
           transition={{ duration: reduced ? 0 : 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0"
         >
-          {movie.stillUrl ? (
-            <Image
-              src={movie.stillUrl}
-              alt=""
-              fill
-              priority={index === 0}
-              sizes="100vw"
-              className="object-cover"
-            />
-          ) : null}
+          <Photo
+            src={movie.stillUrl}
+            alt=""
+            priority={index === 0}
+            sizes="100vw"
+            className="object-cover"
+          />
           <div className="from-night via-night/55 to-night/10 md:from-night/90 md:via-night/50 absolute inset-0 bg-linear-to-t via-45% md:bg-linear-to-r md:via-40% md:to-transparent" />
         </motion.div>
       </AnimatePresence>
 
-      <div className="container-page relative flex h-full flex-col justify-end pb-16 md:justify-center md:pb-0">
+      <div className="container-page relative flex h-full items-end justify-between gap-12 pb-16 md:items-center md:pb-0">
         <div
           key={movie.id}
           className="animate-rise max-w-xl"
@@ -94,6 +93,19 @@ export function FilmBanner({ movies }: { movies: Types.Movie[] }) {
             <TrailerButton movie={movie} variant="night" size="lg" />
           </div>
         </div>
+        <Link
+          key={`${movie.id}-poster`}
+          href={`/movies/${movie.slug}`}
+          tabIndex={-1}
+          aria-hidden
+          className="group animate-rise mb-8 w-64 shrink-0 max-lg:hidden xl:w-72"
+        >
+          <FilmPoster
+            film={movie}
+            sizes="288px"
+            className="shadow-float rounded-lg ring-1 ring-white/15"
+          />
+        </Link>
       </div>
 
       {movies.length > 1 ? (

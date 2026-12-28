@@ -1,3 +1,4 @@
+import { shrinkImage } from '@/features/uploads/lib';
 import { apiClient } from '@/lib/api-client';
 import { parseApiResponse, toastError } from '@/lib/utils';
 import { useMutation } from '@tanstack/react-query';
@@ -12,8 +13,9 @@ const messageFrom = (error: unknown) =>
 export const useUpload = () => {
   const [progress, setProgress] = useState(0);
   const mutation = useMutation({
-    mutationFn: async (file: File) => {
+    mutationFn: async (picked: File) => {
       setProgress(0);
+      const file = await shrinkImage(picked);
       const target = await parseApiResponse(
         await apiClient.api.uploads.presign.$post({
           json: { fileName: file.name, contentType: file.type || 'unknown', size: file.size }

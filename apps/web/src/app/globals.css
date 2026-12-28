@@ -271,14 +271,14 @@
   background: var(--color-night);
   color: #fff;
   pointer-events: none;
-  animation: intro-out 420ms var(--ease-out-expo) 950ms forwards;
+  animation: intro-out 300ms var(--ease-out-expo) 500ms forwards;
 }
 .intro-name {
   font-size: clamp(2rem, 7vw, 3.25rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.035em;
-  animation: rise 600ms var(--ease-out-expo) backwards;
+  animation: rise 350ms var(--ease-out-expo) backwards;
 }
 .intro-name span {
   margin-left: 0.3em;
@@ -292,7 +292,7 @@
   border-radius: 2px;
   background: var(--color-red);
   transform-origin: left;
-  animation: intro-line 900ms var(--ease-out-expo) 100ms backwards;
+  animation: intro-line 480ms var(--ease-out-expo) 40ms backwards;
 }
 html[data-intro='seen'] .intro {
   display: none;

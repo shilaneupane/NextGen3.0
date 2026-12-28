@@ -4,7 +4,7 @@
 
 - The ticket is an A4 PDF, attached to the email and downloadable on the ticket page. Nepali titles work through Noto Sans Devanagari.
 - The font is Inter instead of Barlow, with a new text scale. Films, cinemas, snacks, times, tickets and reviews use the shared `card` style.
-- When deploying, check that the PDF fonts from `@fontsource` are included in the API bundle. Without them the PDF falls back to Helvetica, which cannot show Nepali.
+- `apps/api/index.js` lists the PDF font files so Vercel packs them. Keep that list in step with `src/documents/ticket-pdf.tsx`. Without them the PDF falls back to Helvetica, which cannot show Nepali.
 
 ## 2026-12-24, night: optional snacks, motion, Stripe Connect, Brevo
 
@@ -49,3 +49,10 @@ Real Stripe payments and webhook, a full Google sign-in, sending through Gmail o
 - The API runs with `node --watch`, because `tsx watch` hangs under Turborepo on this Windows computer.
 - React events bubble out of menus and dialogs to the element that rendered them, so the planner ignores clicks that did not start on empty time.
 - The form messages for limits come from `packages/shared/src/lib/validation.ts`.
+
+## 28 December 2026: pictures, speed, design
+
+- **Pictures:** uploads were saved on the disk of the computer that made them, with a `localhost` address in the shared database. They are now kept in the new `uploads` table (created on Neon, nothing else changed there), made smaller in the browser first, and shown everywhere. The two pictures of "King" were never on this computer, so they have to be uploaded again.
+- **Speed:** public pages are made ahead of time, public reads are kept for a minute (times for 15 seconds) and cleared when staff save, cinemas and times ask the database once instead of twice, seats load on hover, and the opening is half as long.
+- **Design:** poster in the home banner, five films across, film and cinema pages with the picture behind the title, a preview in the upload field.
+- **Checked** on a local copy: upload to film page, missing pictures, 45 customer and staff steps, phone and desktop. Cache clearing on Vercel itself can only be seen after a deploy.

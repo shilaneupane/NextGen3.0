@@ -1,8 +1,11 @@
+import { Hydrated } from '@/components/layouts/hydrated';
 import { MovieView } from '@/features/movies/components/movie-view';
 import { fetchMovie, movieKey } from '@/features/movies/hooks/use-movies';
-import { getQueryClient } from '@/lib/query-client';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
+
+/** Made on the first visit, then renewed at most once a minute. */
+export const revalidate = 60;
+export const generateStaticParams = () => [];
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,14 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function MoviePage({ params }: Props) {
   const { slug } = await params;
-  const queryClient = getQueryClient();
-  await queryClient.prefetchQuery({
-    queryKey: movieKey(slug),
-    queryFn: () => fetchMovie({}, slug)
-  });
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    <Hydrated queries={[{ queryKey: movieKey(slug), queryFn: () => fetchMovie({}, slug) }]}>
       <MovieView slug={slug} />
-    </HydrationBoundary>
+    </Hydrated>
   );
 }

@@ -1,6 +1,7 @@
 import { createId } from '@paralleldrive/cuid2';
 import { MOVIE_STATUSES, SCREEN_FORMATS, TITLE_LAYOUTS } from '@repo/shared';
 import { boolean, date, index, integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { imageUrl } from './image-url';
 
 export const movies = pgTable(
   'movies',
@@ -19,8 +20,8 @@ export const movies = pgTable(
     director: text().notNull().default(''),
     castNames: text().array().notNull(),
     formats: text({ enum: SCREEN_FORMATS }).array().notNull(),
-    posterUrl: text().notNull().default(''),
-    stillUrl: text().notNull().default(''),
+    posterUrl: imageUrl().notNull().default(''),
+    stillUrl: imageUrl().notNull().default(''),
     trailerUrl: text().notNull().default(''),
     accent: text().notNull(),
     titleLayout: text({ enum: TITLE_LAYOUTS }).notNull().default('bottom'),

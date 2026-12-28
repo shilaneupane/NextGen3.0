@@ -1,6 +1,6 @@
+import { Photo } from '@/components/ui/photo';
 import { cn } from '@/lib/utils';
 import type { SeatLayout } from '@repo/shared';
-import Image from 'next/image';
 
 const mix = (from: number, to: number, amount: number) => from + (to - from) * amount;
 
@@ -48,15 +48,12 @@ export function SeatView({
         style={{ transform }}
       >
         <div className="bg-night-2 absolute inset-0 overflow-hidden">
-          {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 720px, 100vw"
-              className="object-cover"
-            />
-          ) : null}
+          <Photo
+            src={imageUrl}
+            alt=""
+            sizes="(min-width: 1024px) 720px, 100vw"
+            className="object-cover"
+          />
         </div>
       </div>
       {Array.from({ length: ROWS_AHEAD }, (_, i) => {

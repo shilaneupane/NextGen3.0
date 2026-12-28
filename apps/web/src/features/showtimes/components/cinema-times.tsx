@@ -52,7 +52,11 @@ export function CinemaTimes({
   onDayChange: (day: string) => void;
 }) {
   const days = useBookingDays();
-  const { data: showtimes, error, refetch } = useShowtimes({ movieId, cinemaId, day });
+  const {
+    data: showtimes,
+    error,
+    refetch
+  } = useShowtimes({ movieId, cinemaId, day }, Boolean(day));
   const nextDay = days[days.indexOf(day) + 1];
   const [myCinema] = useMyCinema();
   const groups = groupShowtimes(showtimes ?? [], movieId ? 'cinema' : 'movie').sort(

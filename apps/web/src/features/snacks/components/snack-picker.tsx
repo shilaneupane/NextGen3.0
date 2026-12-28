@@ -3,12 +3,12 @@
 import { Button } from '@/components/ui/button';
 import { NativeSelect } from '@/components/ui/input';
 import { ErrorState, Skeleton } from '@/components/ui/misc';
+import { Photo } from '@/components/ui/photo';
 import { useSnacks } from '@/features/snacks/hooks/use-snacks';
 import { changeQty, linePriceCents, splitTrending } from '@/features/snacks/lib';
 import type { Types } from '@/types';
 import { formatUsd, SNACK_CATEGORIES, type SnackLineInput } from '@repo/shared';
 import { Minus, Plus } from 'lucide-react';
-import Image from 'next/image';
 import { useState } from 'react';
 
 function SnackOption({
@@ -30,15 +30,12 @@ function SnackOption({
   return (
     <li className="card text-ink flex flex-col">
       <div className="bg-mist relative aspect-[2/1] overflow-hidden sm:aspect-[4/3]">
-        {snack.imageUrl ? (
-          <Image
-            src={snack.imageUrl}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 300px, 50vw"
-            className="object-cover"
-          />
-        ) : null}
+        <Photo
+          src={snack.imageUrl}
+          alt=""
+          sizes="(min-width: 1024px) 300px, 50vw"
+          className="object-cover"
+        />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div>

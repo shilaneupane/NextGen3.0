@@ -1,22 +1,23 @@
 import { ButtonLink } from '@/components/ui/button';
 import { Certificate } from '@/features/movies/components/certificate';
 import { FilmPoster } from '@/features/movies/components/film-poster';
-import { formatRating, joinWords } from '@/lib/utils';
+import { cn, formatRating, joinWords } from '@/lib/utils';
 import type { Types } from '@/types';
 import { dayAndMonth, formatRuntime, nepalInstant } from '@repo/shared';
 import { Star } from 'lucide-react';
 import Link from 'next/link';
 
-const CARD_SIZES = '(min-width: 1024px) 300px, (min-width: 640px) 31vw, 46vw';
+const CARD_SIZES =
+  '(min-width: 1280px) 250px, (min-width: 1024px) 300px, (min-width: 640px) 31vw, 46vw';
 
 export const filmGridClasses =
-  'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-6 lg:grid-cols-4';
+  'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-5 lg:grid-cols-4 xl:grid-cols-5';
 
 export function FilmCard({ movie, priority }: { movie: Types.Movie; priority?: boolean }) {
   const opens =
     movie.status === 'coming_soon' ? dayAndMonth(nepalInstant(movie.releaseDate, '12:00')) : null;
   return (
-    <article className="card card-hover flex h-full flex-col">
+    <article className="group/card card card-hover flex h-full flex-col">
       <Link href={`/movies/${movie.slug}`} className="group block">
         <FilmPoster film={movie} sizes={CARD_SIZES} priority={priority} className="rounded-none" />
         <h3 className="group-hover:text-red px-3.5 pt-3.5 text-lg leading-snug font-semibold tracking-tight transition-colors sm:px-4">
@@ -39,9 +40,13 @@ export function FilmCard({ movie, priority }: { movie: Types.Movie; priority?: b
       </p>
       <ButtonLink
         href={opens ? `/movies/${movie.slug}` : `/movies/${movie.slug}#times`}
-        variant={opens ? 'outline' : 'primary'}
+        variant="outline"
         aria-label={opens ? `${movie.title}, opens ${opens}` : `Book ${movie.title}`}
-        className="mx-3.5 mt-auto mb-3.5 sm:mx-4 sm:mb-4"
+        className={cn(
+          'mx-3.5 mt-auto mb-3.5 sm:mx-4 sm:mb-4',
+          !opens &&
+            'border-red text-red group-hover/card:bg-red hover:border-red group-hover/card:text-white'
+        )}
       >
         {opens ? `Opens ${opens}` : 'Book now'}
       </ButtonLink>

@@ -18,4 +18,14 @@ const uploadLocal: AppRouteHandler<Routes['uploadLocal']> = async (c) => {
   return c.json({ fileUrl }, 200);
 };
 
-export const handlers = { presign, uploadLocal };
+/** A picture never changes under the same name, so browsers and Vercel can keep it for good. */
+const getImage: AppRouteHandler<Routes['getImage']> = async (c) => {
+  const image = await service.getImage(c.req.valid('param').name);
+  return c.body(new Uint8Array(image.data), 200, {
+    'Content-Type': image.contentType,
+    'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
+    'X-Content-Type-Options': 'nosniff'
+  });
+};
+
+export const handlers = { presign, uploadLocal, getImage };

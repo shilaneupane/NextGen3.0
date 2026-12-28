@@ -1,6 +1,8 @@
 import { env } from '@/config/env.config';
+import { UPLOADS_PATH } from '@/lib/constants';
 import { MAX_UPLOAD_MB } from '@repo/shared';
 import { HTTPException } from 'hono/http-exception';
+import path from 'node:path';
 import * as repository from './uploads.repository';
 import type { PresignBodySchema, PresignResponseSchema } from './uploads.types';
 
@@ -24,7 +26,18 @@ export const presign = async (input: PresignBodySchema): Promise<PresignResponse
   return { mode: 'local', key, uploadUrl: `${env.API_URL}/api/uploads/local`, fileUrl: null };
 };
 
+export const getImage = async (name: string) => {
+  const image = await repository.findByName(name);
+  if (!image) throw new HTTPException(404, { message: 'Picture not found' });
+  return image;
+};
+
 export const storeLocal = async (key: string, file: File) => {
   assertAcceptable(file.type, file.size);
-  return repository.writeLocal(key, await file.arrayBuffer(), file.type);
+  const data = Buffer.from(await file.arrayBuffer());
+  const blobUrl = await repository.writeBlob(key, data, file.type);
+  if (blobUrl) return blobUrl;
+  const name = path.basename(key);
+  await repository.insert({ name, contentType: file.type, data });
+  return `${env.API_URL}${UPLOADS_PATH}${name}`;
 };

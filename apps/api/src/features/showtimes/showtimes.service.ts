@@ -35,12 +35,15 @@ export const listUpcoming = async (filters: {
   cinemaId?: string;
   day?: string;
 }) => {
-  await bookingsRepository.releaseExpiredHolds();
   const now = new Date();
   const range = filters.day ? dayRange(filters.day) : dayRange(dayKey(now), BOOKING_WINDOW_DAYS);
   const from = range.from.getTime() < now.getTime() ? now : range.from;
   if (from >= range.to) return [];
-  return repository.listPublic({ ...filters, from, to: range.to });
+  const [showtimes] = await Promise.all([
+    repository.listPublic({ ...filters, from, to: range.to }),
+    bookingsRepository.releaseExpiredHolds()
+  ]);
+  return showtimes;
 };
 
 export const listManaged = (user: AuthUser, filters: { cinemaId?: string; day?: string }) => {
@@ -58,12 +61,12 @@ const load = async (id: string) => {
 };
 
 export const getSeatMap = async (id: string, userId?: string): Promise<SeatMapSchema> => {
-  await bookingsRepository.releaseExpiredHolds();
   const [showtime, source, takenSeats, settings] = await Promise.all([
     load(id),
     repository.findSeatMapSource(id),
     repository.takenSeats(id, userId),
-    settingsService.getSettings()
+    settingsService.getSettings(),
+    bookingsRepository.releaseExpiredHolds()
   ]);
   if (!source) throw new HTTPException(404, { message: 'This showtime is no longer available' });
   const { status, ...movie } = source.movie;

@@ -37,6 +37,7 @@
     "@repo/shared": "*",
     "@scalar/hono-api-reference": "^0.10.19",
     "@vercel/blob": "^3.0.0",
+    "@vercel/functions": "^4.0.8",
     "better-auth": "^1.6.13",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",

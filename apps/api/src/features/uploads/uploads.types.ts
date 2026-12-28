@@ -20,4 +20,8 @@ export const localUploadFormSchema = z.object({
   file: z.instanceof(File)
 });
 
+export const imageParamSchema = z.object({
+  name: z.string().regex(/^[a-z0-9]+(\.[a-z0-9]{1,5})?$/)
+});
+
 export const uploadResultSchema = z.object({ fileUrl: z.string() });

@@ -15,7 +15,9 @@ Cinema ticket booking for three cinemas in Nepal: seats, snacks, payment, and an
 - _Auth:_ Better-Auth, email/password + Google when `GOOGLE_CLIENT_ID/SECRET` are set
 - _Payments:_ Stripe Connect with Accounts v2 and direct charges (test keys only): Checkout on the cinema's own account + webhook + confirm on return. Without `STRIPE_SECRET_KEY` a demo card runs the same fulfilment (`ALLOW_DEMO_PAYMENTS`)
 - _Mail:_ react-email through SMTP (Brevo), or Resend, or saved to `apps/api/outbox`. Sample accounts (`@nextgencinema.app`) are never really emailed
-- _Storage:_ Cloudflare R2 presigned uploads, or local disk (`apps/api/uploads`)
+- _Storage:_ Cloudflare R2 or Vercel Blob when connected, otherwise the `uploads` table in the database. Never the disk: Vercel has none, and several computers share the database. Image columns use `db/image-url.ts`, which stores our own pictures without a host and adds `API_URL` on read
+- _Pictures on the web:_ always `components/ui/photo.tsx`, never `next/image` directly. It shows a fallback when a picture is missing
+- _Cache:_ `middlewares/public-cache.ts` keeps public reads (Vercel's CDN live, memory locally) and clears them after a staff write. A new public GET belongs in its list; anything that depends on who is asking must never be. Public pages are ISR (`revalidate = 60`), so nothing in them may depend on today's date before the browser has it (`use-booking-days.ts`)
 - _UI:_ Tailwind CSS v4 + @base-ui/react wrappers in `components/ui`, vaul, motion
 - _State (web):_ TanStack Query for server state, nuqs for URL state
 - _Design:_ read `DESIGN.md` before changing any screen
@@ -57,7 +59,7 @@ Every feature in `apps/api/src/features/<feature>/` has exactly 6 files: `.types
 | reviews          | `GET/PUT /movie/{movieId}`, `DELETE /{id}`                                                                                                                                                                      |
 | notifications    | `GET /`, `POST /read`                                                                                                                                                                                           |
 | reports          | admin: `GET /?days&cinemaId`                                                                                                                                                                                    |
-| uploads          | admin: `POST /presign`, `POST /local`                                                                                                                                                                           |
+| uploads          | admin: `POST /presign`, `POST /local`, public: `GET /image/:name`                                                                                                                                               |
 
 ### Business rules
 

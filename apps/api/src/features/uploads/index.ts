@@ -6,6 +6,7 @@ import { routes } from './uploads.routes';
 
 const uploads = new OpenAPIHono<AppEnv>({ defaultHook: customValidationHook })
   .openapi(routes.presign, handlers.presign)
-  .openapi(routes.uploadLocal, handlers.uploadLocal);
+  .openapi(routes.uploadLocal, handlers.uploadLocal)
+  .openapi(routes.getImage, handlers.getImage);
 
 export default uploads;

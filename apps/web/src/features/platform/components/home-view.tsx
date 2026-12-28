@@ -2,6 +2,7 @@
 
 import { HomeSkeleton } from '@/components/layouts/page-skeletons';
 import { ErrorState } from '@/components/ui/misc';
+import { Photo } from '@/components/ui/photo';
 import { Tab, TabPanel, Tabs, TabsList } from '@/components/ui/tabs';
 import { CinemaCard } from '@/features/cinemas/components/cinema-card';
 import { FilmCard, filmGridClasses } from '@/features/movies/components/film-card';
@@ -13,7 +14,6 @@ import { MOVIE_STATUS_LABELS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import type { Types } from '@/types';
 import { formatUsd } from '@repo/shared';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -78,15 +78,12 @@ function SnackRow() {
             <li key={snack.id}>
               <Link href="/snacks" className="group card card-hover block">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  {snack.imageUrl ? (
-                    <Image
-                      src={snack.imageUrl}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 300px, 46vw"
-                      className="ease-out-expo object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                  ) : null}
+                  <Photo
+                    src={snack.imageUrl}
+                    alt=""
+                    sizes="(min-width: 1024px) 300px, 46vw"
+                    className="ease-out-expo object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
                 </div>
                 <p className="flex flex-wrap justify-between gap-x-3 px-4 py-3.5 text-sm font-semibold sm:text-base">
                   <span className="group-hover:text-red">{snack.name}</span>

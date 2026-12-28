@@ -1,10 +1,9 @@
 import { env } from '@/config/env.config';
-import { LOCAL_UPLOAD_DIR, PRESIGN_EXPIRY_SECONDS } from '@/lib/constants';
+import { PRESIGN_EXPIRY_SECONDS } from '@/lib/constants';
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { createId } from '@paralleldrive/cuid2';
 import { put } from '@vercel/blob';
-import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const s3 =
@@ -40,17 +39,13 @@ export const createUploadTarget = async (key: string, contentType: string) => {
   return { uploadUrl, fileUrl: `${env.R2_PUBLIC_URL}/${key}` };
 };
 
-export const saveLocalFile = async (key: string, data: ArrayBuffer, contentType: string) => {
-  if (env.BLOB_READ_WRITE_TOKEN) {
-    const blob = await put(key, Buffer.from(data), {
-      access: 'public',
-      contentType,
-      token: env.BLOB_READ_WRITE_TOKEN
-    });
-    return blob.url;
-  }
-  const target = path.resolve(process.cwd(), LOCAL_UPLOAD_DIR, key);
-  await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, Buffer.from(data));
-  return `${env.API_URL}/${LOCAL_UPLOAD_DIR}/${key}`;
+/** Vercel Blob when it is connected. Otherwise the database keeps the picture. */
+export const saveToBlob = async (key: string, data: Buffer, contentType: string) => {
+  if (!env.BLOB_READ_WRITE_TOKEN) return null;
+  const blob = await put(key, data, {
+    access: 'public',
+    contentType,
+    token: env.BLOB_READ_WRITE_TOKEN
+  });
+  return blob.url;
 };

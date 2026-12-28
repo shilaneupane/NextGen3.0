@@ -3,13 +3,13 @@
 import { PageHeader } from '@/components/layouts/dashboard-shell';
 import { Button } from '@/components/ui/button';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/misc';
+import { Photo } from '@/components/ui/photo';
 import { Switch } from '@/components/ui/switch';
 import { useDeleteSnack, useSaveSnack, useSnacks } from '@/features/snacks/hooks/use-snacks';
 import { confirmAction, dialogHandlers } from '@/lib/dialog-handlers';
 import type { Types } from '@/types';
 import { formatUsd, snackSchema } from '@repo/shared';
 import { Plus } from 'lucide-react';
-import Image from 'next/image';
 
 function SnackRow({ snack }: { snack: Types.Snack }) {
   const save = useSaveSnack();
@@ -17,9 +17,7 @@ function SnackRow({ snack }: { snack: Types.Snack }) {
   return (
     <li className="flex flex-wrap items-center gap-x-5 gap-y-3 py-4">
       <div className="bg-mist relative size-16 shrink-0 overflow-hidden">
-        {snack.imageUrl ? (
-          <Image src={snack.imageUrl} alt="" fill sizes="64px" className="object-cover" />
-        ) : null}
+        <Photo src={snack.imageUrl} alt="" sizes="64px" className="object-cover" />
       </div>
       <div className="min-w-48 flex-1">
         <p className="text-lg font-semibold">{snack.name}</p>

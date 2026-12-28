@@ -3,7 +3,7 @@ import { bookingSeats } from '@/db/booking-seats.schema';
 import { cinemas } from '@/db/cinemas.schema';
 import { screens } from '@/db/screens.schema';
 import { showtimes } from '@/db/showtimes.schema';
-import { and, asc, eq, getTableColumns, gt, inArray, type SQL } from 'drizzle-orm';
+import { and, asc, eq, getTableColumns, gt, type SQL } from 'drizzle-orm';
 import type { CinemaSchema } from './cinemas.types';
 
 const {
@@ -15,22 +15,15 @@ const {
 } = getTableColumns(cinemas);
 
 const list = async (where?: SQL): Promise<CinemaSchema[]> => {
-  const rows = await db
-    .select(columns)
-    .from(cinemas)
-    .where(where)
-    .orderBy(asc(cinemas.city), asc(cinemas.name));
-  if (!rows.length) return [];
-  const allScreens = await db
-    .select()
-    .from(screens)
-    .where(
-      inArray(
-        screens.cinemaId,
-        rows.map((r) => r.id)
-      )
-    )
-    .orderBy(asc(screens.name));
+  const [rows, allScreens] = await Promise.all([
+    db.select(columns).from(cinemas).where(where).orderBy(asc(cinemas.city), asc(cinemas.name)),
+    db
+      .select(getTableColumns(screens))
+      .from(screens)
+      .innerJoin(cinemas, eq(cinemas.id, screens.cinemaId))
+      .where(where)
+      .orderBy(asc(screens.name))
+  ]);
   return rows.map((cinema) => ({
     ...cinema,
     screens: allScreens.filter((s) => s.cinemaId === cinema.id)

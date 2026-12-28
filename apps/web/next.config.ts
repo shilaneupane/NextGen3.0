@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@repo/shared'],
   images: {
     qualities: [75, 85],
+    // Uploads never change under the same name, so a resized copy can be kept for a month.
+    minimumCacheTTL: 2_592_000,
     // Posters uploaded on this computer are served by the local API.
     dangerouslyAllowLocalIP: isLocalApi,
     remotePatterns: [
@@ -22,7 +24,7 @@ const nextConfig: NextConfig = {
         protocol: apiUrl.protocol === 'https:' ? 'https' : 'http',
         hostname: apiUrl.hostname,
         port: apiUrl.port,
-        pathname: '/uploads/**'
+        pathname: '/api/uploads/image/**'
       },
       { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
       ...(r2Host ? [{ protocol: 'https' as const, hostname: r2Host }] : [])

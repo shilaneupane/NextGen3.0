@@ -1,5 +1,6 @@
 import { createId } from '@paralleldrive/cuid2';
 import { boolean, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { imageUrl } from './image-url';
 
 export const cinemas = pgTable('cinemas', {
   id: text().primaryKey().$defaultFn(createId),
@@ -8,7 +9,7 @@ export const cinemas = pgTable('cinemas', {
   city: text().notNull(),
   address: text().notNull(),
   amenities: text().array().notNull(),
-  imageUrl: text().notNull().default(''),
+  imageUrl: imageUrl().notNull().default(''),
   active: boolean().notNull().default(true),
   /** Set by the server only. The cinema is paid through this Stripe account. */
   stripeAccountId: text(),

@@ -1,16 +1,20 @@
+import { Hydrated } from '@/components/layouts/hydrated';
 import { HomeView } from '@/features/platform/components/home-view';
 import { fetchHome, homeKey } from '@/features/platform/hooks/use-home';
-import { getQueryClient } from '@/lib/query-client';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { fetchSnacks, snacksKey } from '@/features/snacks/hooks/use-snacks';
 
-export const dynamic = 'force-dynamic';
+/** The page is made ahead of time and renewed at most once a minute. */
+export const revalidate = 60;
 
-export default async function HomePage() {
-  const queryClient = getQueryClient();
-  await queryClient.prefetchQuery({ queryKey: homeKey(), queryFn: () => fetchHome() });
+export default function HomePage() {
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    <Hydrated
+      queries={[
+        { queryKey: homeKey(), queryFn: () => fetchHome() },
+        { queryKey: snacksKey(), queryFn: () => fetchSnacks() }
+      ]}
+    >
       <HomeView />
-    </HydrationBoundary>
+    </Hydrated>
   );
 }

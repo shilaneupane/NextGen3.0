@@ -28,7 +28,9 @@ Tokens live in `apps/web/src/app/globals.css`.
 
 - `components/layouts/site-header.tsx`: the header. The chosen cinema is remembered (`hooks/use-my-cinema.ts`) and comes first in every list of times.
 - `features/platform/components/film-banner.tsx` and `quick-book.tsx`: the top of the home page.
-- `features/movies/components/film-card.tsx`: poster, facts and Book now. Used in every film grid.
+- `features/movies/components/film-card.tsx`: poster, facts and Book now. Used in every film grid, five across on a wide screen. The button is outlined and fills red with the card's hover, so a grid is not a wall of red.
+- Film and cinema pages open with the picture filling a dark band, and the title, facts and main action on top of it.
+- `components/ui/photo.tsx`: every picture. A film without a working poster shows its title instead.
 - `features/showtimes/components/seat-map.tsx` and `seat-view.tsx`: numbered seats, and the screen as seen from the chosen seat.
 - `features/bookings/components/ticket.tsx`: the ticket with its QR code.
 

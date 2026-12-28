@@ -19,6 +19,7 @@ import { logger } from '@/lib/logger';
 import { customValidationHook } from '@/lib/openapi-utils';
 import type { AppEnv } from '@/lib/types';
 import { loggerMiddleware } from '@/middlewares/logger';
+import { publicCache } from '@/middlewares/public-cache';
 import { authMiddleware } from '@/middlewares/session';
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { Scalar } from '@scalar/hono-api-reference';
@@ -32,6 +33,7 @@ app.use('*', cors({ origin: env.FRONTEND_URLS, credentials: true }));
 app.use('*', requestId());
 app.use('*', loggerMiddleware);
 app.on(['POST', 'GET'], '/api/auth/*', (c) => auth.handler(c.req.raw));
+app.use('/api/*', publicCache);
 app.use('/api/*', authMiddleware);
 
 app.get('/health', (c) => c.json({ ok: true }));

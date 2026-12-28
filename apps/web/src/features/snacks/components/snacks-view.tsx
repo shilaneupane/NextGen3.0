@@ -3,6 +3,7 @@
 import { PageTitle } from '@/components/layouts/page-title';
 import { ButtonLink } from '@/components/ui/button';
 import { Badge, ErrorState, Skeleton } from '@/components/ui/misc';
+import { Photo } from '@/components/ui/photo';
 import { useMyBookings } from '@/features/bookings/hooks/use-bookings';
 import { useSnacks } from '@/features/snacks/hooks/use-snacks';
 import { splitTrending } from '@/features/snacks/lib';
@@ -10,7 +11,6 @@ import { useMe } from '@/features/users/hooks/use-me';
 import { cn } from '@/lib/utils';
 import type { Types } from '@/types';
 import { clockTime, dayKey, dayLabel, formatUsd, SNACK_CATEGORIES } from '@repo/shared';
-import Image from 'next/image';
 
 function OrderPrompt() {
   const { data: me } = useMe();
@@ -46,15 +46,12 @@ function SnackCard({ snack }: { snack: Types.Snack }) {
           !snack.available && 'opacity-50'
         )}
       >
-        {snack.imageUrl ? (
-          <Image
-            src={snack.imageUrl}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 100vw"
-            className="ease-out-expo object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        ) : null}
+        <Photo
+          src={snack.imageUrl}
+          alt=""
+          sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 100vw"
+          className="ease-out-expo object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+        />
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <h3 className="flex flex-wrap items-center gap-x-3 text-lg font-semibold">

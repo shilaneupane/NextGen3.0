@@ -28,26 +28,22 @@ export type TicketDetails = {
   totalCents: number;
 };
 
-const { resolve } = createRequire(import.meta.url);
+const require = createRequire(import.meta.url);
 
 /** Inter like the website, with a second font for titles and names written in Devanagari. */
 const loadFonts = () => {
   try {
     const inter = {
-      400: resolve('@fontsource/inter/files/inter-latin-400-normal.woff'),
-      700: resolve('@fontsource/inter/files/inter-latin-700-normal.woff')
+      400: require.resolve('@fontsource/inter/files/inter-latin-400-normal.woff'),
+      700: require.resolve('@fontsource/inter/files/inter-latin-700-normal.woff')
     };
     const interExt = {
-      400: resolve('@fontsource/inter/files/inter-latin-ext-400-normal.woff'),
-      700: resolve('@fontsource/inter/files/inter-latin-ext-700-normal.woff')
+      400: require.resolve('@fontsource/inter/files/inter-latin-ext-400-normal.woff'),
+      700: require.resolve('@fontsource/inter/files/inter-latin-ext-700-normal.woff')
     };
     const nepali = {
-      400: resolve(
-        '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff'
-      ),
-      700: resolve(
-        '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff'
-      )
+      400: require.resolve('@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff'),
+      700: require.resolve('@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff')
     };
     for (const [family, files] of Object.entries({ Inter: inter, InterExt: interExt, nepali })) {
       Font.register({

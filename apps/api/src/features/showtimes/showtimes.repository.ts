@@ -5,7 +5,7 @@ import { cinemas } from '@/db/cinemas.schema';
 import { movies } from '@/db/movies.schema';
 import { screens } from '@/db/screens.schema';
 import { showtimes } from '@/db/showtimes.schema';
-import { and, asc, eq, gte, lt, ne, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, eq, gt, gte, lt, ne, or, sql, type SQL } from 'drizzle-orm';
 import type { ShowtimeSchema } from './showtimes.types';
 
 const seatsTotal = sql<number>`(${screens.rows} * ${screens.cols} - cardinality(${screens.blockedSeats}))::int`;
@@ -108,6 +108,7 @@ export const takenSeats = async (showtimeId: string, exceptHeldBy?: string) => {
       and(
         eq(bookingSeats.showtimeId, showtimeId),
         eq(bookingSeats.released, false),
+        or(ne(bookings.status, 'pending'), gt(bookings.holdExpiresAt, sql`now()`)),
         exceptHeldBy
           ? or(ne(bookings.userId, exceptHeldBy), ne(bookings.status, 'pending'))
           : undefined

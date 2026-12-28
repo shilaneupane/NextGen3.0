@@ -1,3 +1,6 @@
+'use client';
+
+import { prefetchSeatMap } from '@/features/showtimes/hooks/use-showtimes';
 import { FORMAT_LABELS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import type { Types } from '@/types';
@@ -36,6 +39,8 @@ export function TimeLink({ showtime }: { showtime: Types.Showtime }) {
   return (
     <Link
       href={`/book/${showtime.id}`}
+      onPointerEnter={() => void prefetchSeatMap(showtime.id)}
+      onFocus={() => void prefetchSeatMap(showtime.id)}
       className={cn(box, 'border-ink/30 hover:border-red hover:text-red transition-colors')}
     >
       {content}

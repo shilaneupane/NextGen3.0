@@ -1,12 +1,11 @@
 import { env } from '@/config/env.config';
 import app from '@/index';
 import { ensureSuperadmin, waitForDatabase } from '@/lib/bootstrap';
-import { LOCAL_UPLOAD_DIR, OUTBOX_DIR } from '@/lib/constants';
+import { OUTBOX_DIR } from '@/lib/constants';
 import { logger } from '@/lib/logger';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 
-app.use(`/${LOCAL_UPLOAD_DIR}/*`, serveStatic({ root: './' }));
 if (!env.isProduction) {
   app.use(`/${OUTBOX_DIR}/*`, serveStatic({ root: './' }));
 }

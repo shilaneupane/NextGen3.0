@@ -1,9 +1,9 @@
+import { Photo } from '@/components/ui/photo';
 import { QrCode } from '@/features/bookings/components/qr-code';
 import { FORMAT_LABELS, FULFILMENT_NOTES } from '@/lib/constants';
 import { cn, joinWords } from '@/lib/utils';
 import type { Types } from '@/types';
 import { clockTime, dayAndMonth, weekdayShort } from '@repo/shared';
-import Image from 'next/image';
 
 export const isUsable = (booking: Types.Booking) =>
   booking.status === 'confirmed' && !booking.ended;
@@ -23,16 +23,13 @@ export function Ticket({ booking }: { booking: Types.Booking }) {
     >
       <div className="bg-card perforated-bottom md:perforated-right flex flex-col">
         <div className="bg-mist relative h-36 overflow-hidden md:h-44">
-          {booking.movie.stillUrl ? (
-            <Image
-              src={booking.movie.stillUrl}
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 768px) 760px, 100vw"
-              className="object-cover"
-            />
-          ) : null}
+          <Photo
+            src={booking.movie.stillUrl}
+            alt=""
+            priority
+            sizes="(min-width: 768px) 760px, 100vw"
+            className="object-cover"
+          />
         </div>
         <div className="flex flex-1 flex-col gap-5 p-6 md:p-7">
           <h2 className="heading title-lg">{booking.movie.title}</h2>

@@ -13,3 +13,4 @@ export * from './booking-snacks.schema';
 export * from './reviews.schema';
 export * from './notifications.schema';
 export * from './stripe-events.schema';
+export * from './uploads.schema';

@@ -1,24 +1,19 @@
 'use client';
 
 import { ButtonLink } from '@/components/ui/button';
-import { Badge, EmptyState, Skeleton } from '@/components/ui/misc';
+import { EmptyState, Skeleton } from '@/components/ui/misc';
+import { Photo } from '@/components/ui/photo';
 import { useCinema } from '@/features/cinemas/hooks/use-cinemas';
-import { CinemaTimes } from '@/features/showtimes/components/cinema-times';
-import { useBookingDays } from '@/hooks/use-booking-days';
+import { DayTimes } from '@/features/showtimes/components/day-times';
 import { FORMAT_LABELS } from '@/lib/constants';
 import { sellableSeats } from '@repo/shared';
 import { MapPin } from 'lucide-react';
-import Image from 'next/image';
-import { parseAsString, useQueryState } from 'nuqs';
 
 const mapUrl = (address: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
 export function CinemaView({ slug }: { slug: string }) {
   const { data: cinema, error } = useCinema(slug);
-  const days = useBookingDays();
-  const [dayParam, setDay] = useQueryState('day', parseAsString.withDefault(''));
-  const day = days.includes(dayParam) ? dayParam : (days[0] ?? '');
 
   if (error) {
     return (
@@ -41,40 +36,30 @@ export function CinemaView({ slug }: { slug: string }) {
 
   return (
     <>
-      <section className="bg-night relative h-48 overflow-hidden sm:h-64 lg:h-80">
-        {cinema.imageUrl ? (
-          <Image
-            src={cinema.imageUrl}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        ) : null}
+      <section className="in-the-dark bg-night relative isolate flex min-h-64 items-end overflow-hidden text-white md:min-h-96">
+        <div className="absolute inset-0 -z-10">
+          <Photo src={cinema.imageUrl} alt="" priority sizes="100vw" className="object-cover" />
+          <div className="from-night via-night/65 to-night/10 absolute inset-0 bg-linear-to-t" />
+        </div>
+        <div className="container-page pt-24 pb-7 md:pb-10">
+          <h1 className="heading text-[clamp(1.75rem,1.2rem+2.4vw,3.25rem)] leading-[1.06] font-extrabold">
+            {cinema.name}
+          </h1>
+          <a
+            href={mapUrl(`${cinema.name}, ${cinema.address}`)}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-gold mt-3 inline-flex items-start gap-2 font-medium underline underline-offset-4"
+          >
+            <MapPin className="mt-1 size-4 shrink-0" />
+            {cinema.address}
+          </a>
+          <p className="mt-2 text-white/85">{cinema.amenities.join(', ')}</p>
+        </div>
       </section>
-      <div className="container-page border-rule border-b pt-6 pb-7">
-        <h1 className="heading title-xl">{cinema.name}</h1>
-        <a
-          href={mapUrl(`${cinema.name}, ${cinema.address}`)}
-          target="_blank"
-          rel="noreferrer"
-          className="hover:text-red mt-2 inline-flex items-start gap-2 font-medium underline underline-offset-4"
-        >
-          <MapPin className="mt-1 size-4 shrink-0" />
-          {cinema.address}
-        </a>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {cinema.amenities.map((amenity) => (
-            <li key={amenity}>
-              <Badge>{amenity}</Badge>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <section className="container-page mt-8">
+      <section className="container-page mt-10">
         <h2 className="heading title-lg mb-4">What is on</h2>
-        <CinemaTimes cinemaId={cinema.id} day={day} onDayChange={(value) => void setDay(value)} />
+        <DayTimes cinemaId={cinema.id} />
       </section>
       <section className="container-page mt-14">
         <h2 className="heading title-md mb-4">Screens</h2>

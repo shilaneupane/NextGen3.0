@@ -32,9 +32,12 @@ export function QuickBook({ cinemas }: { cinemas: Types.Cinema[] }) {
   const [showtimeId, setShowtimeId] = useState('');
   const cinema = cinemas.find((c) => c.slug === myCinema) ?? cinemas[0];
   const [today = '', tomorrow = ''] = days;
-  const { data: showsToday } = useShowtimes({ cinemaId: cinema?.id, day: today }, Boolean(cinema));
+  const { data: showsToday } = useShowtimes(
+    { cinemaId: cinema?.id, day: today },
+    Boolean(cinema && today)
+  );
   const day = pickedDay ?? (showsToday?.length === 0 ? tomorrow : today);
-  const { data: showtimes } = useShowtimes({ cinemaId: cinema?.id, day }, Boolean(cinema));
+  const { data: showtimes } = useShowtimes({ cinemaId: cinema?.id, day }, Boolean(cinema && day));
 
   const films = [...new Map(showtimes?.map((s) => [s.movieId, s.movieTitle])).entries()];
   const film = films.some(([id]) => id === movieId) ? movieId : '';

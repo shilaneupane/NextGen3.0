@@ -19,7 +19,7 @@ export function DayStrip({
       role="group"
       aria-label="Day"
       className={cn(
-        'no-scrollbar -mx-5 flex gap-1.5 overflow-x-auto px-5 py-1 md:mx-0 md:px-0',
+        'no-scrollbar -mx-5 flex min-h-17 gap-1.5 overflow-x-auto px-5 py-1 md:mx-0 md:px-0',
         className
       )}
     >
